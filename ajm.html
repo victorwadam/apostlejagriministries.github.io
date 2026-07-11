@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Apostlejagriministries · Discipleship Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #f5f9f0 0%, #e2efd8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .card {
+      max-width: 880px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 40px 40px 30px 30px;
+      box-shadow: 0 20px 50px rgba(0, 80, 20, 0.15), 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 32px 30px 40px;
+      border: 1px solid rgba(180, 210, 120, 0.4);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .logo-placeholder {
+      width: 80px;
+      height: 80px;
+      background: #d4e0b0;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle at 30% 30%, #eaf5d6, #c8dba8);
+      flex-shrink: 0;
+      border: 2px solid #b3c98a;
+    }
+    .logo-placeholder i {
+      font-size: 44px;
+      color: #3d6b2a;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+    .ministry-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #2a5c1a;
+      line-height: 1.2;
+    }
+    .ministry-title small {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      color: #5f7a3d;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    .subhead {
+      background: #e9f3da;
+      padding: 14px 20px;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #2a5c1a;
+      margin-bottom: 24px;
+      display: inline-block;
+      font-size: 15px;
+      border-left: 5px solid #b3c98a;
+    }
+    .subhead i { margin-right: 10px; color: #5f8a3a; }
+    .welcome-text {
+      margin-bottom: 20px;
+      color: #2a4a1a;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    h2 {
+      font-weight: 600;
+      font-size: 20px;
+      color: #2a5c1a;
+      margin: 28px 0 14px 0;
+      border-bottom: 2px solid #d6e8be;
+      padding-bottom: 8px;
+    }
+    h2 i { color: #5f8a3a; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+    }
+    .full-width { grid-column: 1 / -1; }
+    .field-group { margin-bottom: 6px; }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2a4a1a;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    label i { margin-right: 6px; color: #5f8a3a; width: 18px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: #fafff7;
+      border: 1.5px solid #cfe0b8;
+      border-radius: 18px;
+      font-size: 15px;
+      transition: 0.15s;
+      outline: none;
+      color: #1f3a12;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #8bb36a;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(139, 179, 106, 0.2);
+    }
+    input::placeholder, textarea::placeholder { color: #9ab07e; font-weight: 300; font-size: 14px; }
+    textarea { resize: vertical; min-height: 60px; }
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      padding: 8px 0 4px;
+      flex-wrap: wrap;
+    }
+    .radio-group label, .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      font-size: 15px;
+      color: #2a4a1a;
+      cursor: pointer;
+    }
+    .radio-group input[type="radio"], .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #6b9e42;
+      margin: 0;
+    }
+    .commitment-box {
+      background: #f2fae8;
+      padding: 22px 24px;
+      border-radius: 28px;
+      margin: 16px 0 18px;
+      border-left: 6px solid #8bb36a;
+    }
+    .commitment-box p { font-size: 15px; line-height: 1.6; color: #2a4a1a; }
+    .commitment-box strong { color: #2a5c1a; }
+    .commitment-list {
+      list-style: none;
+      margin: 12px 0 8px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .commitment-list li {
+      background: #ffffff;
+      padding: 6px 16px 6px 12px;
+      border-radius: 40px;
+      font-size: 14px;
+      border: 1px solid #d0e0b8;
+      color: #2a4a1a;
+    }
+    .commitment-list li i { color: #6b9e42; margin-right: 8px; font-size: 13px; }
+    .signature-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 30px;
+      margin-top: 18px;
+      align-items: center;
+    }
+    .signature-area .field-group { flex: 1 1 180px; }
+    .office-use {
+      background: #e8f2da;
+      border-radius: 30px;
+      padding: 18px 24px;
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      border: 1px solid #c2d8a6;
+    }
+    .office-use .field-group { margin-bottom: 0; }
+    .office-use label { font-weight: 500; color: #2a4a1a; }
+    .office-use input, .office-use select {
+      background: #ffffff;
+      border-color: #c2d8a6;
+      padding: 10px 14px;
+      border-radius: 40px;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+      padding: 18px 24px;
+      border-radius: 60px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #1fa854;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.3);
+      margin-top: 24px;
+      letter-spacing: 0.5px;
+    }
+    .btn-whatsapp i { font-size: 28px; }
+    .btn-whatsapp:hover { background: #22b85e; transform: scale(1.01); }
+    .btn-whatsapp:active { transform: scale(0.97); }
+    .footer-note {
+      text-align: center;
+      margin-top: 16px;
+      color: #5f7a3d;
+      font-size: 14px;
+    }
+    .footer-note i { margin: 0 4px; color: #6b9e42; }
+    @media (max-width: 650px) {
+      .card { padding: 24px 18px; }
+      .form-grid { grid-template-columns: 1fr; gap: 10px; }
+      .logo-area { flex-direction: column; align-items: flex-start; }
+      .ministry-title { font-size: 24px; }
+      .office-use { grid-template-columns: 1fr; gap: 8px; }
+      .radio-group, .checkbox-group { gap: 16px; }
+    }
+    input.error, select.error, textarea.error {
+      border-color: #c0392b;
+      background: #fff6f4;
+    }
+    .error-msg {
+      color: #b03a2e;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+    .inline-hint { font-size: 13px; color: #5f7a3d; margin-left: 4px; }
+
+    /* Yellow accent overrides */
+    .subhead { border-left-color: #f5d742; }
+    .commitment-box { border-left-color: #f5d742; }
+    .btn-whatsapp { background: #25D366; border-color: #1fa854; }
+    .btn-whatsapp:hover { background: #22b85e; }
+    .logo-placeholder { border-color: #f5d742; background-image: radial-gradient(circle at 30% 30%, #faffd6, #d4e0b0); }
+    .ministry-title small { color: #7f9a4d; }
+    .office-use { border-color: #f5d742; }
+    .commitment-list li i { color: #f5c542; }
+    h2 { border-bottom-color: #f5d742; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <!-- LOGO -->
+  <div class="logo-area">
+    <div class="logo-placeholder"><i class="fas fa-cross"></i></div>
+    <div class="ministry-title">
+      APOSTLEJAGRIMINISTRIES
+      <small>Discipleship · Transformation · Kingdom</small>
+    </div>
+  </div>
+
+  <div class="subhead">
+    <i class="fas fa-user-graduate"></i> DISCIPLESHIP COMMITMENT FORM · "Transforming the Believer Through the Doctrines of Christ"
+  </div>
+
+  <div class="welcome-text">
+    Welcome to the Apostlejagriministries Discipleship Program. This program is designed to help believers grow in their knowledge of Christ, develop Christian character, discover their purpose, and become effective disciples who can influence others for the Kingdom of God.
+  </div>
+
+  <form id="discipleshipForm" onsubmit="return false;">
+    <!-- DISCIPLE DETAILS -->
+    <h2><i class="fas fa-id-card"></i> DISCIPLE DETAILS</h2>
+    <div class="form-grid">
+      <div class="field-group full-width">
+        <label><i class="fas fa-user"></i> Full Name</label>
+        <input type="text" id="fullName" placeholder="e.g. John Kwame Asare" required>
+        <div class="error-msg" id="nameError">Only letters, spaces, hyphens and apostrophes allowed.</div>
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-envelope"></i> Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-phone-alt"></i> Phone Number</label>
+        <input type="tel" id="phone" placeholder="e.g. 0249528161" required>
+        <div class="error-msg" id="phoneError">Only digits allowed (no spaces, no letters).</div>
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-calendar-alt"></i> Age</label>
+        <input type="number" id="age" placeholder="18" min="10" max="120">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-venus-mars"></i> Sex</label>
+        <div class="radio-group">
+          <label><input type="radio" name="sex" value="Male"> Male</label>
+          <label><input type="radio" name="sex" value="Female"> Female</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-briefcase"></i> Occupation</label>
+        <input type="text" id="occupation" placeholder="e.g. Teacher, Engineer">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-ring"></i> Marital Status</label>
+        <select id="maritalStatus">
+          <option value="">Select</option>
+          <option value="Single">Single</option>
+          <option value="Married">Married</option>
+          <option value="Divorced">Divorced</option>
+          <option value="Widowed">Widowed</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-map-pin"></i> Location (City/Town & Country)</label>
+        <input type="text" id="location" placeholder="e.g. Accra, Ghana">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-church"></i> Church/Ministry (if applicable)</label>
+        <input type="text" id="church" placeholder="e.g. Living Water Church">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-user-pastor"></i> Pastor's Name (Optional)</label>
+        <input type="text" id="pastorName" placeholder="e.g. Pastor John">
+      </div>
+    </div>
+
+    <!-- SPIRITUAL BACKGROUND -->
+    <h2><i class="fas fa-spirit"></i> SPIRITUAL BACKGROUND</h2>
+    <div class="form-grid">
+      <div class="field-group">
+        <label>Have you accepted Jesus Christ as your Lord and Savior?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="savior" value="Yes"> Yes</label>
+          <label><input type="radio" name="savior" value="No"> No</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>How long have you been a Christian?</label>
+        <select id="christianLength">
+          <option value="">Select</option>
+          <option value="Less than 1 year">Less than 1 year</option>
+          <option value="1–5 years">1–5 years</option>
+          <option value="5–10 years">5–10 years</option>
+          <option value="More than 10 years">More than 10 years</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Have you been baptized?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="baptized" value="Yes"> Yes</label>
+          <label><input type="radio" name="baptized" value="No"> No</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Do you regularly attend church?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="attendChurch" value="Yes"> Yes</label>
+          <label><input type="radio" name="attendChurch" value="No"> No</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONAL ASPIRATIONS -->
+    <h2><i class="fas fa-star"></i> PERSONAL ASPIRATIONS</h2>
+    <div class="form-grid">
+      <div class="field-group full-width">
+        <label>What do you aspire to become in life?</label>
+        <input type="text" id="aspire" placeholder="e.g. A pastor, teacher, business leader">
+      </div>
+      <div class="field-group full-width">
+        <label>What are the three greatest areas in which you desire growth?</label>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <input type="text" id="growth1" placeholder="1. e.g. Prayer" style="flex:1; min-width:140px;">
+          <input type="text" id="growth2" placeholder="2. e.g. Bible study" style="flex:1; min-width:140px;">
+          <input type="text" id="growth3" placeholder="3. e.g. Leadership" style="flex:1; min-width:140px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- DISCIPLESHIP COMMITMENT PLEDGE -->
+    <h2><i class="fas fa-handshake"></i> DISCIPLESHIP COMMITMENT PLEDGE</h2>
+    <div class="commitment-box">
+      <p><strong><i class="fas fa-hand-holding-heart" style="margin-right: 10px;"></i> Pledge</strong></p>
+      <p style="margin: 6px 0 10px;">
+        I, <strong><input type="text" id="pledgeName" placeholder="Enter your full name here" style="border: none; background: transparent; border-bottom: 2px solid #f5d742; border-radius: 0; padding: 2px 8px; font-weight: 700; color: #2a5c1a; width: 260px; max-width: 80%; display: inline; font-size: 15px;"></strong>, voluntarily commit myself to the Apostlejagriministries Discipleship Program. 
+        I acknowledge that discipleship is a journey of spiritual growth, transformation, and obedience to Jesus Christ.
+      </p>
+      <ul class="commitment-list">
+        <li><i class="fas fa-check-circle"></i> Attend discipleship sessions faithfully</li>
+        <li><i class="fas fa-check-circle"></i> Study and apply God's Word regularly</li>
+        <li><i class="fas fa-check-circle"></i> Maintain a consistent prayer life</li>
+        <li><i class="fas fa-check-circle"></i> Demonstrate Christian character and integrity</li>
+        <li><i class="fas fa-check-circle"></i> Participate actively in discussions and assignments</li>
+        <li><i class="fas fa-check-circle"></i> Respect spiritual leadership and fellow disciples</li>
+        <li><i class="fas fa-check-circle"></i> Share the Gospel and the love of Christ with others</li>
+        <li><i class="fas fa-check-circle"></i> Pursue personal growth in faith, leadership, and service</li>
+        <li><i class="fas fa-check-circle"></i> Support the vision of transforming lives through the doctrines of Christ</li>
+      </ul>
+      <p style="font-style: italic; margin-top: 8px;">“I understand that discipleship is not merely acquiring knowledge but becoming more like Jesus Christ in my thoughts, words, actions, and lifestyle.”</p>
+      <p style="margin-top: 10px;">By God's grace, I commit myself to this journey of spiritual transformation and Kingdom service.</p>
+    </div>
+
+    <!-- SIGNATURE + DATE -->
+    <div class="signature-area">
+      <div class="field-group">
+        <label><i class="fas fa-pen-fancy"></i> Disciple Signature</label>
+        <input type="text" id="signature" placeholder="Type full name as signature">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-calendar-day"></i> Date</label>
+        <input type="date" id="signatureDate">
+      </div>
+    </div>
+
+    <!-- FOR OFFICE USE ONLY -->
+    <h2 style="margin-top: 30px;"><i class="fas fa-folder-open"></i> FOR OFFICE USE ONLY</h2>
+    <div class="office-use">
+      <div class="field-group">
+        <label><i class="fas fa-fingerprint"></i> Disciple ID</label>
+        <input type="text" id="discipleId" placeholder="e.g. AJM-2026-001">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-calendar-plus"></i> Date Enrolled</label>
+        <input type="date" id="dateEnrolled">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-user-tie"></i> Assigned Mentor</label>
+        <input type="text" id="assignedMentor" placeholder="e.g. Pastor David">
+      </div>
+      <div class="field-group">
+        <label><i class="fas fa-layer-group"></i> Batch/Group</label>
+        <input type="text" id="batchGroup" placeholder="e.g. Batch A / Morning">
+      </div>
+      <div class="field-group full-width">
+        <label><i class="fas fa-comment"></i> Remarks</label>
+        <input type="text" id="remarks" placeholder="Any additional notes">
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="button" class="btn-whatsapp" id="whatsappSubmitBtn">
+      <i class="fab fa-whatsapp"></i> Submit via WhatsApp
+      <span style="font-weight:400; font-size:16px; margin-left:4px;">0249528161</span>
+    </button>
+    <div class="footer-note">
+      <i class="fas fa-shield-alt"></i> All responses will be sent to the ministry WhatsApp number.
+    </div>
+  </form>
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('discipleshipForm');
+    const fullNameInput = document.getElementById('fullName');
+    const phoneInput = document.getElementById('phone');
+    const nameError = document.getElementById('nameError');
+    const phoneError = document.getElementById('phoneError');
+    const signatureInput = document.getElementById('signature');
+    const dateInput = document.getElementById('signatureDate');
+    const pledgeNameInput = document.getElementById('pledgeName');
+
+    // Set default date
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    const dateString = `${yyyy}-${mm}-${dd}`;
+    dateInput.value = dateString;
+    document.getElementById('dateEnrolled').value = dateString;
+
+    // Auto-fill pledge name from full name
+    fullNameInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      if (pledgeNameInput.value.trim() === '') {
+        pledgeNameInput.value = val;
+      }
+      if (signatureInput.value.trim() === '') {
+        signatureInput.value = val;
+      }
+    });
+
+    // Validators
+    function validateName() {
+      const val = fullNameInput.value;
+      const regex = /^[A-Za-z\s\-']+$/;
+      if (val.trim() === '') {
+        fullNameInput.classList.remove('error');
+        nameError.classList.remove('show');
+        return true;
+      }
+      if (!regex.test(val)) {
+        fullNameInput.classList.add('error');
+        nameError.classList.add('show');
+        return false;
+      } else {
+        fullNameInput.classList.remove('error');
+        nameError.classList.remove('show');
+        return true;
+      }
+    }
+    function validatePhone() {
+      const val = phoneInput.value;
+      const digitsOnly = /^[0-9]+$/;
+      if (val.trim() === '') {
+        phoneInput.classList.remove('error');
+        phoneError.classList.remove('show');
+        return true;
+      }
+      if (!digitsOnly.test(val)) {
+        phoneInput.classList.add('error');
+        phoneError.classList.add('show');
+        return false;
+      } else {
+        phoneInput.classList.remove('error');
+        phoneError.classList.remove('show');
+        return true;
+      }
+    }
+    fullNameInput.addEventListener('input', validateName);
+    fullNameInput.addEventListener('blur', validateName);
+    phoneInput.addEventListener('input', validatePhone);
+    phoneInput.addEventListener('blur', validatePhone);
+
+    function buildWhatsAppMessage() {
+      const name = fullNameInput.value.trim() || 'Not provided';
+      const email = document.getElementById('email').value.trim() || 'Not provided';
+      const phone = phoneInput.value.trim() || 'Not provided';
+      const age = document.getElementById('age').value || 'Not provided';
+      const sex = document.querySelector('input[name="sex"]:checked')?.value || 'Not selected';
+      const occupation = document.getElementById('occupation').value.trim() || 'Not provided';
+      const marital = document.getElementById('maritalStatus').value || 'Not selected';
+      const location = document.getElementById('location').value.trim() || 'Not provided';
+      const church = document.getElementById('church').value.trim() || 'Not provided';
+      const pastor = document.getElementById('pastorName').value.trim() || 'Not provided';
+      const savior = document.querySelector('input[name="savior"]:checked')?.value || 'Not selected';
+      const christianLength = document.getElementById('christianLength').value || 'Not selected';
+      const baptized = document.querySelector('input[name="baptized"]:checked')?.value || 'Not selected';
+      const attendChurch = document.querySelector('input[name="attendChurch"]:checked')?.value || 'Not selected';
+      const aspire = document.getElementById('aspire').value.trim() || 'Not provided';
+      const growth1 = document.getElementById('growth1').value.trim() || '';
+      const growth2 = document.getElementById('growth2').value.trim() || '';
+      const growth3 = document.getElementById('growth3').value.trim() || '';
+      const growthAreas = [growth1, growth2, growth3].filter(g => g !== '').join('; ') || 'Not provided';
+      const pledgeName = pledgeNameInput.value.trim() || 'Not provided';
+      const signature = signatureInput.value.trim() || 'Not provided';
+      const date = dateInput.value || 'Not provided';
+      const discipleId = document.getElementById('discipleId').value.trim() || 'Not provided';
+      const dateEnrolled = document.getElementById('dateEnrolled').value || 'Not provided';
+      const mentor = document.getElementById('assignedMentor').value.trim() || 'Not provided';
+      const batch = document.getElementById('batchGroup').value.trim() || 'Not provided';
+      const remarks = document.getElementById('remarks').value.trim() || 'Not provided';
+
+      const lines = [
+        '📋 *APOSTLEJAGRIMINISTRIES DISCIPLESHIP REGISTRATION*',
+        '',
+        '👤 *Full Name:* ' + name,
+        '📧 *Email:* ' + email,
+        '📱 *Phone:* ' + phone,
+        '🎂 *Age:* ' + age,
+        '⚧️ *Sex:* ' + sex,
+        '💼 *Occupation:* ' + occupation,
+        '💍 *Marital Status:* ' + marital,
+        '📍 *Location:* ' + location,
+        '⛪ *Church/Ministry:* ' + church,
+        '👨‍🏫 *Pastor\'s Name:* ' + pastor,
+        '',
+        '🕊️ *SPIRITUAL BACKGROUND*',
+        '✝️ Accepted Savior: ' + savior,
+        '⏳ Christian for: ' + christianLength,
+        '💧 Baptized: ' + baptized,
+        '🏛️ Regularly attend church: ' + attendChurch,
+        '',
+        '🌟 *PERSONAL ASPIRATIONS*',
+        '🎯 Aspire to become: ' + aspire,
+        '📈 Growth areas: ' + growthAreas,
+        '',
+        '📜 *DISCIPLESHIP COMMITMENT PLEDGE*',
+        '✍️ Pledge Name: ' + pledgeName,
+        '',
+        '✍️ *Disciple Signature:* ' + signature,
+        '📅 *Date:* ' + date,
+        '',
+        '📂 *FOR OFFICE USE ONLY*',
+        '🆔 Disciple ID: ' + discipleId,
+        '📆 Date Enrolled: ' + dateEnrolled,
+        '👤 Assigned Mentor: ' + mentor,
+        '📦 Batch/Group: ' + batch,
+        '📝 Remarks: ' + remarks
+      ];
+      return lines.join('\n');
+    }
+
+    function validateForm() {
+      let valid = true;
+      const nameVal = fullNameInput.value.trim();
+      if (nameVal === '') {
+        fullNameInput.classList.add('error');
+        nameError.textContent = 'Full name is required.';
+        nameError.classList.add('show');
+        valid = false;
+      } else if (!/^[A-Za-z\s\-']+$/.test(nameVal)) {
+        fullNameInput.classList.add('error');
+        nameError.textContent = 'Only letters, spaces, hyphens and apostrophes allowed.';
+        nameError.classList.add('show');
+        valid = false;
+      } else {
+        fullNameInput.classList.remove('error');
+        nameError.classList.remove('show');
+      }
+
+      const phoneVal = phoneInput.value.trim();
+      if (phoneVal === '') {
+        phoneInput.classList.add('error');
+        phoneError.textContent = 'Phone number is required.';
+        phoneError.classList.add('show');
+        valid = false;
+      } else if (!/^[0-9]+$/.test(phoneVal)) {
+        phoneInput.classList.add('error');
+        phoneError.textContent = 'Only digits allowed (no spaces, no letters).';
+        phoneError.classList.add('show');
+        valid = false;
+      } else {
+        phoneInput.classList.remove('error');
+        phoneError.classList.remove('show');
+      }
+      return valid;
+    }
+
+    document.getElementById('whatsappSubmitBtn').addEventListener('click', function() {
+      if (!validateForm()) {
+        const firstError = document.querySelector('.error');
+        if (firstError) firstError.focus();
+        return;
+      }
+      const message = buildWhatsAppMessage();
+      const encoded = encodeURIComponent(message);
+      const phoneNumber = '233249528161';
+      const url = `https://wa.me/${phoneNumber}?text=${encoded}`;
+      window.open(url, '_blank');
+    });
+
+    form.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('whatsappSubmitBtn').click();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
